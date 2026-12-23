@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.terpenosfragances.com.ar'),
   title: "Terpeno's Fragances",
   description:
-    'Catálogo exclusivo de fragancias premium. Consultá disponibilidad y precios referenciales directamente por WhatsApp.',
+    'Catálogo exclusivo de fragancias premium. Consultá disponibilidad y precios directamente por WhatsApp.',
   alternates: {
     canonical: '/',
   },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "Terpeno's Fragances",
     title: "Terpeno's Fragances | Perfumes Árabes, de Nicho y de Diseñador",
     description:
-      'Catálogo exclusivo de fragancias premium. Consultá disponibilidad y precios referenciales directamente por WhatsApp.',
+      'Catálogo exclusivo de fragancias premium. Consultá disponibilidad y precios directamente por WhatsApp.',
     locale: 'es_AR',
     images: [
       {
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Terpeno's Fragances | Perfumes Árabes, de Nicho y de Diseñador",
     description:
-      'Catálogo exclusivo de fragancias premium. Consultá disponibilidad y precios referenciales directamente por WhatsApp.',
+      'Catálogo exclusivo de fragancias premium. Consultá disponibilidad y precios directamente por WhatsApp.',
     images: ['/images/products/terpenos-fragances.jpeg'],
   },
   icons: {

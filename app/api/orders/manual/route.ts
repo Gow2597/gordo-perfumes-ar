@@ -48,6 +48,13 @@ export async function POST(request: Request) {
   if (!product) {
     return NextResponse.json({ error: 'Producto inexistente.' }, { status: 400 })
   }
+  // Precios retirados: no se crean pedidos sin un monto vigente (ver PRICES_ENABLED).
+  if (product.precio_referencial === null) {
+    return NextResponse.json(
+      { error: 'La compra online está pausada. Consultanos por WhatsApp.' },
+      { status: 410 }
+    )
+  }
 
   // Envío: normalizado y validado (obligatorios + topes de largo) en un solo lugar.
   const parsed = parseShipping(body.shipping)

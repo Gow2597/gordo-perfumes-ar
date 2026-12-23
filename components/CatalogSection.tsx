@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Layers } from 'lucide-react'
-import { products } from '@/constants/products'
+import type { Product } from '@/constants/products'
 import FilterBar, { type FilterCategory } from './FilterBar'
 import AromaFilter from './AromaFilter'
 import BrandFilter from './BrandFilter'
@@ -12,7 +12,9 @@ import SearchBar from './SearchBar'
 import ProductCard from './ProductCard'
 import ProductModal from './ProductModal'
 
-export default function CatalogSection() {
+export default function CatalogSection({ products }: { products: Product[] }) {
+  // Sin precios no hay nada por lo que ordenar.
+  const hasPrices = products.some((p) => p.precio_referencial !== null)
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('Todos')
   const [searchQuery, setSearchQuery] = useState('')
   const [aromaFilter, setAromaFilter] = useState<string | null>(null)
@@ -35,12 +37,12 @@ export default function CatalogSection() {
 
   const allAromas = useMemo(
     () => [...new Set(products.flatMap((p) => p.notas_olfativas))].sort(),
-    []
+    [products]
   )
 
   const allBrands = useMemo(
     () => [...new Set(products.map((p) => p.marca))].sort(),
-    []
+    [products]
   )
 
   const filtered = useMemo(() => {
@@ -55,13 +57,13 @@ export default function CatalogSection() {
     })
 
     if (sortBy === 'price-asc') {
-      result.sort((a, b) => a.precio_referencial - b.precio_referencial)
+      result.sort((a, b) => (a.precio_referencial ?? 0) - (b.precio_referencial ?? 0))
     } else if (sortBy === 'price-desc') {
-      result.sort((a, b) => b.precio_referencial - a.precio_referencial)
+      result.sort((a, b) => (b.precio_referencial ?? 0) - (a.precio_referencial ?? 0))
     }
 
     return result
-  }, [activeFilter, searchQuery, aromaFilter, brandFilter, sortBy])
+  }, [products, activeFilter, searchQuery, aromaFilter, brandFilter, sortBy])
 
   return (
     <section id="coleccion" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24">
@@ -88,7 +90,7 @@ export default function CatalogSection() {
         <div className="flex flex-wrap items-center gap-3">
           <AromaFilter aromas={allAromas} active={aromaFilter} onChange={setAromaFilter} />
           <BrandFilter brands={allBrands} active={brandFilter} onChange={setBrandFilter} />
-          <SortBar value={sortBy} onChange={setSortBy} />
+          {hasPrices && <SortBar value={sortBy} onChange={setSortBy} />}
         </div>
       </div>
 

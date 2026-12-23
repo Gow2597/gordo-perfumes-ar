@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
@@ -25,6 +25,8 @@ export default async function CheckoutPage(
   const { slug } = await params
   const product = getProductBySlug(slug)
   if (!product) notFound()
+  // Precios retirados: la compra online está pausada (ver PRICES_ENABLED).
+  if (product.precio_referencial === null) redirect(`/perfume/${product.slug}`)
 
   return (
     <main className="min-h-screen bg-white">

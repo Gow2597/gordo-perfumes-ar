@@ -4,6 +4,7 @@ import CatalogSection from '@/components/CatalogSection'
 import FaqSection from '@/components/FaqSection'
 import Navbar from '@/components/Navbar'
 import StructuredData from '@/components/StructuredData'
+import { PRICES_ENABLED, products } from '@/constants/products'
 
 export default function HomePage() {
   return (
@@ -12,7 +13,7 @@ export default function HomePage() {
       <Navbar />
       <HeroSection />
       <NosotrosSection />
-      <CatalogSection />
+      <CatalogSection products={products} />
       <FaqSection />
 
       <footer className="border-t border-ink/[0.07] py-8 px-6">
@@ -21,7 +22,9 @@ export default function HomePage() {
             Terpeno&apos;s <em className="not-italic text-gold">Fragances</em>
           </span>
           <p className="text-[10px] font-sans uppercase tracking-widest text-ink/25 text-center">
-            Los precios son referenciales y pueden variar · Consultar disponibilidad
+            {PRICES_ENABLED
+              ? 'Los precios son referenciales y pueden variar · Consultar disponibilidad'
+              : 'Consultá precios y disponibilidad por WhatsApp'}
           </p>
         </div>
         <p className="mt-6 text-center text-[10px] font-sans tracking-wide text-ink/30">

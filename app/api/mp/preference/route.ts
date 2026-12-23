@@ -54,6 +54,13 @@ export async function POST(request: Request) {
   if (!product) {
     return NextResponse.json({ error: 'Producto inexistente.' }, { status: 400 })
   }
+  // Precios retirados: no se crean pedidos sin un monto vigente (ver PRICES_ENABLED).
+  if (product.precio_referencial === null) {
+    return NextResponse.json(
+      { error: 'La compra online está pausada. Consultanos por WhatsApp.' },
+      { status: 410 }
+    )
+  }
 
   // El email es el destinatario real del correo de confirmación: validarlo o cualquiera
   // puede hacer que el dominio verificado le mande un mail a quien quiera.

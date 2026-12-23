@@ -1,3 +1,5 @@
+import 'server-only'
+
 export type Category = 'Hombre' | 'Mujer' | 'Unisex'
 
 export interface Product {
@@ -9,19 +11,35 @@ export interface Product {
   descripcion: string
   notas_olfativas: string[]
   ml: number
-  precio_referencial: number
+  /** `null` mientras los precios estén retirados (ver PRICES_ENABLED). */
+  precio_referencial: number | null
   imagen: string
   link_whatsapp: string
 }
+
+/**
+ * Interruptor único de precios y compra online. En `false` (pedido del cliente por
+ * problemas con proveedores) el sitio muestra "Consultar precio", el checkout redirige a la
+ * ficha y los endpoints que crean pedidos responden 410. Los montos siguen cargados en
+ * `rawProducts`: para volver, actualizarlos y pasar esto a `true`.
+ *
+ * Este archivo es server-only para que los montos no viajen en el JS del navegador: los
+ * componentes cliente reciben los productos por props.
+ */
+export const PRICES_ENABLED: boolean = false
 
 export const WHATSAPP_NUMBER = '541160461248'
 
 const wa = (nombre: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hola, me interesa obtener información sobre el perfume ${nombre}`
+    PRICES_ENABLED
+      ? `Hola, me interesa obtener información sobre el perfume ${nombre}`
+      : `Hola, quiero consultar precio y disponibilidad del perfume ${nombre}`
   )}`
 
-const rawProducts: Omit<Product, 'slug'>[] = [
+type RawProduct = Omit<Product, 'slug' | 'precio_referencial'> & { precio_referencial: number }
+
+const rawProducts: RawProduct[] = [
   { id: '1', nombre: 'Tharwah Gold', marca: 'LATTAFA', categoria: 'Unisex', descripcion: 'Amaderado especiado, elegante y cálido. Salida fresca con especias suaves, corazón aromático y fondo ámbar amaderado con aire lujoso.', notas_olfativas: ['Amaderado', 'Especiado', 'Ámbar'], ml: 100, precio_referencial: 114999, imagen: '/perfumes/tharwah-gold.webp', link_whatsapp: wa('Tharwah Gold') },
   { id: '2', nombre: 'Asad Bourbon', marca: 'LATTAFA', categoria: 'Hombre', descripcion: 'Vainillado especiado y licoroso. Dulce masculino con canela, cacao y maderas profundas tipo bourbon.', notas_olfativas: ['Vainilla', 'Especiado', 'Amaderado'], ml: 100, precio_referencial: 79999, imagen: '/perfumes/asad-bourbon.webp', link_whatsapp: wa('Asad Bourbon') },
   { id: '3', nombre: 'The Kingdom', marca: 'LATTAFA', categoria: 'Hombre', descripcion: 'Ámbar dulce especiado. Sensación sofisticada y nocturna, con vainilla cremosa, especias y maderas cálidas.', notas_olfativas: ['Ámbar', 'Dulce', 'Especiado'], ml: 100, precio_referencial: 74999, imagen: '/perfumes/the-kingdom.webp', link_whatsapp: wa('The Kingdom') },
@@ -95,6 +113,7 @@ const rawProducts: Omit<Product, 'slug'>[] = [
 
 export const products: Product[] = rawProducts.map((p) => ({
   ...p,
+  precio_referencial: PRICES_ENABLED ? p.precio_referencial : null,
   slug: p.imagen.replace('/perfumes/', '').replace(/\.webp$/, ''),
 }))
 

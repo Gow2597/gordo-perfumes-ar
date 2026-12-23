@@ -30,13 +30,16 @@ export default function StructuredData() {
         url: productUrl(p.slug),
         brand: { '@type': 'Brand', name: p.marca },
         category: p.categoria,
-        offers: {
-          '@type': 'Offer',
-          price: p.precio_referencial,
-          priceCurrency: 'ARS',
-          availability: 'https://schema.org/InStock',
-          url: p.link_whatsapp,
-        },
+        // Sin precio no se publica oferta (un 0 sería información falsa).
+        ...(p.precio_referencial !== null && {
+          offers: {
+            '@type': 'Offer',
+            price: p.precio_referencial,
+            priceCurrency: 'ARS',
+            availability: 'https://schema.org/InStock',
+            url: p.link_whatsapp,
+          },
+        }),
       },
     })),
   }

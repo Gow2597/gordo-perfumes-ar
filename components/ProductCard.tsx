@@ -85,9 +85,11 @@ export default function ProductCard({ product, onOpen }: { product: Product; onO
         {/* Price */}
         <div className="mt-auto pt-3 sm:pt-3.5 border-t border-ink/[0.06]">
           <p className="text-[9px] font-sans uppercase tracking-widest text-ink/35 mb-1">
-            Precio referencial · {ml}ml
+            {precio_referencial === null ? 'Presentación' : 'Precio referencial'} · {ml}ml
           </p>
-          <p className="font-serif text-lg sm:text-xl text-ink">{formatPrice(precio_referencial)}</p>
+          <p className="font-serif text-lg sm:text-xl text-ink">
+            {precio_referencial === null ? 'Consultar precio' : formatPrice(precio_referencial)}
+          </p>
         </div>
 
         {/* CTA */}
